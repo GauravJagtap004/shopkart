@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopKart</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">ShopKart</a>
+      <div class="header-controls">
+        <input id="search-input" type="search" placeholder="Search for products, brands and more" aria-label="Search products" />
+        <select id="category-filter" aria-label="Filter by category">
+          <option value="all">All Categories</option>
+          <option value="footwear">Footwear</option>
+          <option value="bags">Bags</option>
+          <option value="audio">Audio</option>
+          <option value="home">Home</option>
+        </select>
+        <button id="wishlist-button" class="cart-button">❤ Wishlist (<span id="wishlist-count">0</span>)</button>
+        <button id="cart-button" class="cart-button">Cart (<span id="cart-count">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-content">
+        <div>
+          <p class="eyebrow">Big savings • Free delivery • Easy returns</p>
+          <h1>Shop the latest deals in one place.</h1>
+          <p class="hero-copy">Discover trending electronics, stylish accessories, everyday essentials, and fresh offers curated like your favorite marketplace.</p>
+          <div class="hero-actions">
+            <a href="#products" class="button primary">Shop Now</a>
+            <a href="#about" class="button secondary">Why ShopKart</a>
+          </div>
+          <div class="mini-stats">
+            <article><strong>50K+</strong><span>Products</span></article>
+            <article><strong>24/7</strong><span>Support</span></article>
+            <article><strong>Free</strong><span>Delivery</span></article>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <p class="hero-card-label">Today’s top pick</p>
+          <h2>Festival Sale Live</h2>
+          <p>Get up to 60% off on daily essentials, headphones, bags, and more.</p>
+          <div class="offer-chip">Extra ₹500 off on first order</div>
+          <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=900&q=80" alt="Shopping offer" />
+        </aside>
+      </div>
+    </section>
+
+    <section class="container category-showcase">
+      <div class="section-heading compact">
+        <h2>Shop by category</h2>
+        <p>Browse the most-loved collections and grab the best deals instantly.</p>
+      </div>
+      <div class="category-grid">
+        <article class="category-card"><h3>Footwear</h3><p>Comfort, sports, and fashion shoes.</p></article>
+        <article class="category-card"><h3>Bags</h3><p>Backpacks, duffels, and everyday carry.</p></article>
+        <article class="category-card"><h3>Audio</h3><p>Noise-cancelling headphones and speakers.</p></article>
+        <article class="category-card"><h3>Home</h3><p>Soft comforts, decor, and essentials.</p></article>
+      </div>
+    </section>
+
+    <section class="container offers-section">
+      <div class="section-heading compact">
+        <h2>Today's best offers</h2>
+        <p>Flash deals, cashback, and extra savings for your next favorite purchase.</p>
+      </div>
+      <div class="offer-grid">
+        <article class="offer-card"><strong>Flash Sale</strong><span>Up to 60% off on top brands</span></article>
+        <article class="offer-card"><strong>Cashback</strong><span>Get ₹500 back on orders above ₹999</span></article>
+        <article class="offer-card"><strong>Easy EMI</strong><span>No-cost EMI on selected electronics</span></article>
+      </div>
+    </section>
+
+    <section id="products" class="container products-section">
+      <div class="section-heading">
+        <h2>Featured Products</h2>
+        <p>Discover everyday essentials and best sellers.</p>
+      </div>
+      <div class="product-toolbar">
+        <div class="chip-row" id="quick-filters">
+          <button class="chip active" data-chip="all">All</button>
+          <button class="chip" data-chip="footwear">Footwear</button>
+          <button class="chip" data-chip="bags">Bags</button>
+          <button class="chip" data-chip="audio">Audio</button>
+          <button class="chip" data-chip="home">Home</button>
+        </div>
+        <label class="sort-box">
+          <span>Sort by</span>
+          <select id="sort-filter" aria-label="Sort products">
+            <option value="featured">Featured</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+          </select>
+        </label>
+      </div>
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+
+    <section id="about" class="container about-section">
+      <div>
+        <h2>Fast, simple, and secure shopping</h2>
+        <p>ShopKart offers a lightweight shopping experience designed for modern buyers. Add products to your cart, review your total, and checkout instantly.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>Free delivery</h3>
+          <p>Enjoy fast delivery on all orders over $50.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Secure payments</h3>
+          <p>Pay with confidence using industry-standard encryption.</p>
+        </div>
+        <div class="feature-card">
+          <h3>24/7 support</h3>
+          <p>Our support team is available to help you anytime.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© 2026 ShopKart. Built for modern local shopping.</div>
+  </footer>
+
+  <div id="toast" class="toast hidden" aria-live="polite"></div>
+
+  <div id="cart-modal" class="cart-modal hidden">
+    <div class="cart-panel">
+      <div class="cart-header">
+        <h2>Your Cart</h2>
+        <button id="close-cart" class="icon-button">×</button>
+      </div>
+      <div id="cart-items" class="cart-items"></div>
+      <div class="cart-footer">
+        <div>
+          <span>Total:</span>
+          <strong id="cart-total">$0.00</strong>
+        </div>
+        <button id="checkout-button" class="button primary">Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product detail modal -->
+  <div id="product-modal" class="product-modal hidden">
+    <div class="product-modal-panel">
+      <button id="close-product-modal" class="icon-button close-modal">×</button>
+      <div class="product-modal-body">
+        <div class="product-modal-image"><img id="modal-image" src="" alt="" /></div>
+        <div class="product-modal-info">
+          <h3 id="modal-title"></h3>
+          <p id="modal-desc"></p>
+          <div class="price" id="modal-price"></div>
+          <div class="product-actions">
+            <button id="modal-add" class="button primary">Add to cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
