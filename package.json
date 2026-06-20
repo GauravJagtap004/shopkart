@@ -1,8 +1,5 @@
-{
-  "name": "face_detection",
-  "version": "1.0.0",
-  "private": true,
-  "scripts": {
-    "dev": "npx http-server . -p 8080"
-  }
+"scripts": {
+  "dev": "vite",
+  "build": "vite build",
+  "preview": "vite preview"
 }
